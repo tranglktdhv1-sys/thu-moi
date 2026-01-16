@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thư mời</title>
+
+<style>
+body{
+    margin:0;
+    min-height:100vh;
+    background:#eaf6fb;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    font-family:-apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* TIÊU ĐỀ */
+.title{
+    position:absolute;
+    top:60px;
+    font-size:26px;
+    font-weight:600;
+    color:#6aa8c4;
+}
+
+/* PHONG THƯ */
+.envelope{
+    width:280px;
+    height:180px;
+    background:#d6ecf5;
+    border-radius:14px;
+    box-shadow:0 12px 25px rgba(0,0,0,.15);
+    position:relative;
+    cursor:pointer;
+}
+
+/* NẮP THƯ */
+.envelope::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:#c3e2ef;
+    clip-path:polygon(0 0,100% 0,50% 60%);
+}
+
+/* CHỮ HƯỚNG DẪN */
+.hint{
+    margin-top:40px;
+    font-size:15px;
+    color:#6aa8c4;
+}
+
+/* THIỆP HIỆN RA */
+.card{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:.4s;
+}
+
+.card.show{
+    opacity:1;
+    pointer-events:auto;
+}
+
+.card img{
+    max-width:90vw;
+    max-height:90vh;
+    object-fit:contain;
+    background:#fff;
+    padding:10px;
+    border-radius:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="title">Đăng</div>
+
+<div class="envelope" onclick="openCard()"></div>
+
+<div class="hint">Chạm vào phong thư để nhận lời mời </div>
+
+<div class="card" onclick="closeCard()">
+    <img src="graduation.png" alt="Thiệp mời">
+</div>
+
+<script>
+function openCard(){
+    document.querySelector('.card').classList.add('show');
+}
+function closeCard(){
+    document.querySelector('.card').classList.remove('show');
+}
+</script>
+
+</body>
+</html>
